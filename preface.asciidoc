@@ -500,7 +500,7 @@ Ben Judson, James Gregory, Łukasz Lechowicz, Clinton Roy, Vitorino Araújo,
 Susan Goodbody, Josh Harwood, Daniel Butler, Liu Haibin, Jimmy Davies, Ignacio
 Vergara Kausel, Gaia Canestrani, Renne Rocha, pedroabi, Ashia Zawaduk, Jostein
 Leira, Brandon Rhodes, Jazeps Basko, simkimsia, Adrien Brunet, Sergey Nosko,
-Dmitry Bychkov, dayres2, programmer-ke, asjhita,
+Dmitry Bychkov, dayres2, programmer-ke, asjhita, Filip Lajszczak,
 and many more; our apologies if we missed you on this list.
 
 对于所有迄今为止为我们提供意见和建议的读者，我们也表示由衷的感谢：
@@ -509,7 +509,7 @@ Ben Judson、James Gregory、Łukasz Lechowicz、Clinton Roy、Vitorino Araújo�
 Susan Goodbody、Josh Harwood、Daniel Butler、Liu Haibin、Jimmy Davies、
 Ignacio Vergara Kausel、Gaia Canestrani、Renne Rocha、pedroabi、Ashia Zawaduk、
 Jostein Leira、Brandon Rhodes、Jazeps Basko、simkimsia、Adrien Brunet、
-Sergey Nosko、Dmitry Bychkov、dayres2、programmer-ke、asjhita，
+Sergey Nosko、Dmitry Bychkov、dayres2、programmer-ke、asjhita、Filip Lajszczak，
 还有更多人；如果遗漏了你的名字，我们深表歉意。
 
 Super-mega-thanks to our editor Corbin Collins for his gentle chivvying, and
@@ -521,8 +521,6 @@ detail. This book is immeasurably improved thanks to you.
 特别感谢我们的编辑 Corbin Collins，他温和地推动我们前进，并始终不懈地为读者着想。
 同样特别感谢制作团队 Katherine Tozer、Sharon Wilkey、Ellen Troutman-Zaig 和 Rebecca Demarest，
 感谢你们的奉献、专业精神以及对细节的关注。因为有你们，这本书得到了极大的提升。
-
-// TODO thanks to rest of OR team.
 
 Any errors remaining in the book are our own, naturally.
 
