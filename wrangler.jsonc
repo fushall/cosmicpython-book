@@ -1,0 +1,8 @@
+// Cloudflare Workers 静态站点：先 ./build-site.sh 生成 public/，再 npx wrangler deploy
+{
+  "name": "cosmicpython-zh",
+  "compatibility_date": "2026-11-29",
+  "assets": {
+    "directory": "public"
+  }
+}
