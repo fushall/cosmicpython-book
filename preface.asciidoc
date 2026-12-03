@@ -21,7 +21,7 @@ admit that these weren't things he really understood or had done in practice.
 http://www.obeythetestinggoat.com[_使用 Python 的测试驱动开发_]（O'Reilly）
 的结尾，他发现自己对架构提出了一堆问题，例如：如何构建应用程序结构才能更容易进行测试？
 更具体地说，如何确保核心业务逻辑可以被单元测试覆盖，并尽可能减少集成测试和端到端测试的数量？
-他模糊地提到了“六边形架构”“端口与适配器”“功能核心，命令式外壳”等概念，但如果要诚实地说，
+他模糊地提到了“六边形架构”“端口和适配器”“功能核心，命令式外壳”等概念，但如果要诚实地说，
 他得承认这些不是他真正理解或在实践中实现过的东西。
 
 And then he was lucky enough to run into Bob, who has the answers to all these

@@ -84,7 +84,7 @@ git checkout chapter_07_aggregate
 So. Email alerts when we run out of stock. When we have new requirements like ones that _really_ have nothing to do with the core domain, it's all too easy to
 start dumping these things into our web controllers.
 
-那么，当我们库存不足时发送电子邮件提醒。当我们遇到类似这样的新需求时，尤其是那些与核心领域 _并没有真正关系_ 的需求，很容易就会开始把这些东西堆到我们的Web控制器里。
+那么，当我们库存不足时发送电子邮件提醒。当我们遇到类似这样的新需求时，尤其是那些与核心域 _并没有真正关系_ 的需求，很容易就会开始把这些东西堆到我们的Web控制器里。
 
 
 ==== First, Let's Avoid Making a Mess of Our Web Controllers
@@ -264,7 +264,7 @@ want to apply the dependency inversion principle to notifications so that our
 service layer depends on an abstraction, in the same way as we avoid depending
 on the database by using a unit of work.
 
-我们还希望让服务层不包含实现细节。我们希望将依赖反转原则应用于通知，
+我们还希望让服务层不包含实现细节。我们希望将依赖倒置原则应用于通知，
 这样我们的服务层就依赖于一个抽象，就像我们通过使用工作单元（unit of work）来避免依赖数据库一样。
 
 

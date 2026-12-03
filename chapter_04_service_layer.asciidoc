@@ -7,7 +7,7 @@
 Back to our allocations project! <<maps_service_layer_before>> shows the point we reached at the end of <<chapter_02_repository>>, which covered the Repository pattern.
 
 回到我们的分配项目！<<maps_service_layer_before>> 展示了我们在 <<chapter_02_repository>> 结束时所达到的阶段，
-该章节讲述了仓库模式（Repository pattern）。
+该章节讲述了仓储模式（Repository pattern）。
 
 [role="width-75"]
 [[maps_service_layer_before]]
@@ -26,7 +26,7 @@ We'll also discuss testing: by combining the Service Layer with our repository
 abstraction over the database, we're able to write fast tests, not just of
 our domain model but of the entire workflow for a use case.
 
-我们还将讨论测试：通过将服务层与数据库的仓库抽象结合起来，我们不仅可以为领域模型编写快速测试，还可以为用例的整个工作流程编写快速测试。
+我们还将讨论测试：通过将服务层与数据库的仓储抽象结合起来，我们不仅可以为领域模型编写快速测试，还可以为用例的整个工作流程编写快速测试。
 
 <<maps_service_layer_after>> shows what we're aiming for: we're going to
 add a Flask API that will talk to the service layer, which will serve as the
@@ -78,7 +78,7 @@ of our domain model and the domain service we need to allocate orders,
 and we have the repository interface for permanent storage.
 
 像任何优秀的敏捷团队一样，我们正在努力推出一个最小可行产品（MVP），并将其呈现在用户面前以开始收集反馈。
-我们已经拥有了分配订单所需的领域模型核心和领域服务，并且还有用于持久存储的仓库接口。
+我们已经拥有了分配订单所需的领域模型核心和领域服务，并且还有用于持久存储的仓储接口。
 
 Let's plug all the moving parts together as quickly as we
 can and then refactor toward a cleaner architecture. Here's our
@@ -92,7 +92,7 @@ plan:
    data.
    ((("Flask framework", "putting API endpoint in front of allocate domain service")))
 使用 Flask 在我们的 `allocate` 领域服务前添加一个 API 端点。
-连接数据库会话和我们的仓库。通过端到端测试以及一些快速但简陋的 SQL 来准备测试数据进行测试。
+连接数据库会话和我们的仓储。通过端到端测试以及一些快速但简陋的 SQL 来准备测试数据进行测试。
 
 2. Refactor out a service layer that can serve as an abstraction to
    capture the use case and that will sit between Flask and our domain model.
@@ -301,8 +301,8 @@ exist? That's not something the domain even knows about, nor should it. It's
 more of a sanity check that we should implement at the database layer, before
 we even invoke the domain service.
 
-假设我们想添加一些错误处理。如果域层抛出一个错误，比如某个 SKU 超出库存怎么办？又或者某个 SKU 根本不存在呢？
-这些都不是域层应当知道的事情，也不需要知道。这更像是一种合理性检查，我们应该在调用域服务之前，在数据库层实现它。
+假设我们想添加一些错误处理。如果领域层抛出一个错误，比如某个 SKU 超出库存怎么办？又或者某个 SKU 根本不存在呢？
+这些都不是领域层应当知道的事情，也不需要知道。这更像是一种合理性检查，我们应该在调用领域服务之前，在数据库层实现它。
 
 Now we're looking at two more end-to-end tests:
 
@@ -405,7 +405,7 @@ web API endpoint (you'd need them if you were building a CLI, for example; see
 <<appendix_csvs>>), and they're not really things that need to be tested by
 end-to-end tests.
 
-如果我们查看 Flask 应用正在做的事情，会发现其中相当一部分可以称为“**编排**”——从仓库中获取数据、根据数据库状态验证输入、处理错误以及在正常流程中提交。
+如果我们查看 Flask 应用正在做的事情，会发现其中相当一部分可以称为“**编排**”——从仓储中获取数据、根据数据库状态验证输入、处理错误以及在正常流程中提交。
 这些事情大多与是否有一个 Web API 端点无关（例如，如果你在构建一个 CLI，这些操作也是必需的；参见 <<appendix_csvs>>），
 而且它们并不是真的需要通过端到端测试来进行验证的内容。
 
@@ -575,7 +575,7 @@ Typical service-layer functions have similar steps:
 典型的服务层函数具有类似的步骤：
 
 <1> We fetch some objects from the repository.
-我们从仓库中获取一些对象。
+我们从仓储中获取一些对象。
 
 <2> We make some checks or assertions about the request against
     the current state of the world.
@@ -615,7 +615,7 @@ and we've used the type hint to say that we depend on `AbstractRepository`.
 This means it'll work both when the tests give it a `FakeRepository` and
 when the Flask app gives it a `SqlAlchemyRepository`.
 
-它依赖于一个仓库（repository）。我们选择将这种依赖显式化，并使用类型提示来表明我们依赖于 `AbstractRepository`。
+它依赖于一个仓储（repository）。我们选择将这种依赖显式化，并使用类型提示来表明我们依赖于 `AbstractRepository`。
 这意味着无论测试传入的是 `FakeRepository`，还是 Flask 应用传入的是 `SqlAlchemyRepository`，它都能正常工作。
 
 ((("dependencies", "depending on abstractions")))
@@ -627,7 +627,7 @@ storage also depend on that same abstraction. See
 <<service_layer_diagram_abstract_dependencies>> and
 <<service_layer_diagram_test_dependencies>>.
 
-如果你还记得 <<dip>>，这就是当我们说“应该依赖抽象”时的意思。我们的 _高层模块_ ——服务层，依赖于仓库（repository）的抽象。
+如果你还记得 <<dip>>，这就是当我们说“应该依赖抽象”时的意思。我们的 _高层模块_ ——服务层，依赖于仓储（repository）的抽象。
 而具体的持久化存储实现的 _细节_ 也依赖于同样的抽象。请参见 <<service_layer_diagram_abstract_dependencies>> 和 <<service_layer_diagram_test_dependencies>>。
 
 See also in <<appendix_csvs>> a worked example of swapping out the
@@ -671,7 +671,7 @@ def allocate_endpoint():
 ====
 
 <1> We instantiate a database session and some repository objects.
-我们实例化一个数据库会话和一些仓库对象。
+我们实例化一个数据库会话和一些仓储对象。
 <2> We extract the user's commands from the web request and pass them
     to the service layer.
 我们从网页请求中提取用户的命令并将其传递给服务层。
@@ -1100,7 +1100,7 @@ a|
   a nice way of writing tests at a higher level than the domain layer;
   we can test more of our workflow without needing to use integration tests
   (read on to <<chapter_05_high_gear_low_gear>> for more elaboration on this).
-当与仓库模式（Repository pattern）和 `FakeRepository` 结合时，我们获得了一种在高于领域层级上编写测试的优雅方式；
+当与仓储模式（Repository pattern）和 `FakeRepository` 结合时，我们获得了一种在高于领域层级上编写测试的优雅方式；
 我们可以测试更多的工作流程，而无需使用集成测试（在 <<chapter_05_high_gear_low_gear>> 中将对此进行更详细的阐述）。
 
 a|

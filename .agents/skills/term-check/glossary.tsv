@@ -1,0 +1,40 @@
+English	中文
+Repository	仓储
+Unit of Work	工作单元
+Aggregate	聚合
+Message Bus	消息总线
+Service Layer	服务层
+Domain Model	领域模型
+Domain Service	领域服务
+Value Object	值对象
+Entity	实体
+Handler	处理器
+Dependency Inversion	依赖倒置
+Dependency Injection	依赖注入
+Ports and Adapters	端口和适配器
+Bootstrap	引导脚本
+Composition Root	组合根
+Bounded Context	限界上下文
+CQRS	命令查询责任分离
+Read Model	读模型
+Eventual Consistency	最终一致性
+Consistency Boundary	一致性边界
+Ubiquitous Language	通用语言
+Domain-Driven Design	领域驱动设计
+Abstract Base Class	抽象基类
+Duck Typing	鸭子类型
+Message Broker	消息代理
+End-to-End Test	端到端测试
+Core Domain	核心域
+Subdomain	子域
+Generic Subdomain	通用子域
+Domain Event	领域事件
+Layered Architecture	分层架构
+Big Ball of Mud	大泥球
+Factory	工厂
+Context Diagram	上下文图
+Context Map	上下文映射
+Anticorruption Layer	防腐层
+Shared Kernel	共享内核
+Open Host Service	开放主机服务
+Published Language	发布语言

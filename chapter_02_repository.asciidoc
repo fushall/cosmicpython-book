@@ -647,7 +647,7 @@ We stick rigidly to using these methods for data access in our domain and our
 service layer. This self-imposed simplicity stops us from coupling our domain
 model to the database.
 
-最简单的仓库只包含两个方法：`add()` 用于将新项目加入仓库，`get()` 用于返回先前添加的项目。
+最简单的仓储只包含两个方法：`add()` 用于将新项目加入仓储，`get()` 用于返回先前添加的项目。
 脚注：[ 你可能会想，“那 `list`、`delete` 或 `update` 呢？” 然而，在理想的情况下，
 我们一次只对模型对象进行修改，而删除通常以软删除的方式处理——比如 `batch.cancel()`。
 最后，更新操作由工作单元（Unit of Work）模式处理，如你将在 <<chapter_06_uow>> 中看到的那样。]
@@ -656,7 +656,7 @@ model to the database.
 ((("abstract base classes (ABCs)", "ABC for the repository")))
 Here's what an abstract base class (ABC) for our repository would look like:
 
-以下是我们的仓库的一个抽象基类（Abstract Base Class, ABC）的样子：
+以下是我们的仓储的一个抽象基类（Abstract Base Class, ABC）的样子：
 
 [[abstract_repo]]
 .The simplest possible repository (repository.py)（最简单的仓储）
@@ -700,7 +700,7 @@ _Python_ 提示：`@abc.abstractmethod` 是让抽象基类（ABCs）在 _Python_
 We're using abstract base classes in this book for didactic reasons: we hope
 they help explain what the interface of the repository abstraction is.
 
-我们在本书中使用抽象基类是出于教学目的：我们希望它能帮助说明仓库抽象接口的定义。
+我们在本书中使用抽象基类是出于教学目的：我们希望它能帮助说明仓储抽象接口的定义。
 
 ((("duck typing")))
 In real life, we've sometimes found ourselves deleting ABCs from our production
@@ -711,7 +711,7 @@ _any_ object that has pass:[<code>add(<em>thing</em>)</code>] and pass:[<code>ge
 
 在实际工作中，我们有时会从生产代码中删除抽象基类（ABCs），因为 _Python_ 让忽略它们变得太容易了，结果这些类往往无人维护，
 甚至在最坏的情况下会引起误导。实际上，我们经常只是依赖 _Python_ 的鸭子类型来实现抽象。对于一个 _Python_ 开发者来说，
-一个仓库就是 _任何_ 具有 pass:[<code>add(<em>thing</em>)</code>] 和 pass:[<code>get(<em>id</em>)</code>] 方法的对象。
+一个仓储就是 _任何_ 具有 pass:[<code>add(<em>thing</em>)</code>] 和 pass:[<code>get(<em>id</em>)</code>] 方法的对象。
 
 ((("PEP 544 protocols")))
 An alternative to look into is https://oreil.ly/q9EPC[PEP 544 protocols].
@@ -757,7 +757,7 @@ as our code is concerned, we're really just swapping the SQLAlchemy abstraction
 (`session.query(Batch)`) for a different one (`batches_repo.get`) that we
 designed.
 
-如果你已经选择了领域驱动设计（DDD）和依赖倒置的路径，那么仓库模式可能是本书中最容易选择的模式之一。
+如果你已经选择了领域驱动设计（DDD）和依赖倒置的路径，那么仓储模式可能是本书中最容易选择的模式之一。
 对于我们的代码来说，我们实际上只是将 SQLAlchemy 的抽象（`session.query(Batch)`）替换为一个我们自己设计的抽象（`batches_repo.get`）。
 
 We will have to write a few lines of code in our repository class each time we
@@ -766,15 +766,15 @@ simple abstraction over our storage layer, which we control. The Repository patt
 it easy to make fundamental changes to the way we store things (see
 <<appendix_csvs>>), and as we'll see, it is easy to fake out for unit tests.
 
-每次我们新增一个需要检索的领域对象时，都需要在我们的仓库类中编写几行代码，但作为回报，我们获得了一个简单的、由我们掌控的存储层抽象。
-仓库模式让我们可以轻松对存储方式进行根本性的更改（参见 <<appendix_csvs>>）， 并且正如我们将会看到的，它也很容易在单元测试中伪造（fake out）。
+每次我们新增一个需要检索的领域对象时，都需要在我们的仓储类中编写几行代码，但作为回报，我们获得了一个简单的、由我们掌控的存储层抽象。
+仓储模式让我们可以轻松对存储方式进行根本性的更改（参见 <<appendix_csvs>>）， 并且正如我们将会看到的，它也很容易在单元测试中伪造（fake out）。
 
 ((("domain driven design (DDD)", "Repository pattern and")))
 In addition, the Repository pattern is so common in the DDD world that, if you
 do collaborate with programmers who have come to Python from the Java and C#
 worlds, they're likely to recognize it. <<repository_pattern_diagram>> illustrates the pattern.
 
-此外，仓库模式在 DDD 世界中非常常见，因此如果你与来自 Java 和 C# 世界的程序员合作，他们可能会认出这个模式。
+此外，仓储模式在 DDD 世界中非常常见，因此如果你与来自 Java 和 C# 世界的程序员合作，他们可能会认出这个模式。
 <<repository_pattern_diagram>> 展示了这一模式的示意图。
 
 [role="width-60"]
@@ -811,7 +811,7 @@ integration test, since we're checking that our code (the repository) is
 correctly integrated with the database; hence, the tests tend to mix
 raw SQL with calls and assertions on our own code.
 
-一如既往，我们从测试开始。这可能会被归类为集成测试，因为我们要检查我们的代码（仓库）是否正确地与数据库集成；
+一如既往，我们从测试开始。这可能会被归类为集成测试，因为我们要检查我们的代码（仓储）是否正确地与数据库集成；
 因此，这些测试往往会将原始 SQL 和对我们自己代码的调用与断言结合起来。
 
 TIP: Unlike the ORM tests from earlier, these tests are good candidates for
@@ -846,7 +846,7 @@ def test_repository_can_save_a_batch(session):
     it the responsibility of the caller. There are pros and cons for
     this; some of our reasons will become clearer when we get to
     <<chapter_06_uow>>.
-我们将 `.commit()` 保留在仓库之外，并将其作为调用者的职责。这么做有利有弊；当我们进入 <<chapter_06_uow>> 时，一些原因会变得更加清晰。
+我们将 `.commit()` 保留在仓储之外，并将其作为调用者的职责。这么做有利有弊；当我们进入 <<chapter_06_uow>> 时，一些原因会变得更加清晰。
 
 <3> We use the raw SQL to verify that the right data has been saved.
 我们使用原始 SQL 来验证是否保存了正确的数据。
@@ -994,28 +994,28 @@ in front of raw SQL, so using one behind the other isn't really necessary.  Why
 not have a go at implementing our repository without using the ORM?
 You'll find the code https://github.com/cosmicpython/code/tree/chapter_02_repository_exercise[on GitHub].
 
-前几天我们在一次 DDD 会议上遇到了一位朋友，他说：“我已经有 10 年没用过 ORM 了。”仓库模式和 ORM 都是原始 SQL 的抽象，
-因此在一个抽象后面再使用另一个抽象并不是必须的。为什么不尝试一下不使用 ORM 来实现我们的仓库呢？
+前几天我们在一次 DDD 会议上遇到了一位朋友，他说：“我已经有 10 年没用过 ORM 了。”仓储模式和 ORM 都是原始 SQL 的抽象，
+因此在一个抽象后面再使用另一个抽象并不是必须的。为什么不尝试一下不使用 ORM 来实现我们的仓储呢？
 你可以在 https://github.com/cosmicpython/code/tree/chapter_02_repository_exercise[GitHub] 上找到相关代码。
 
 We've left the repository tests, but figuring out what SQL to write is up
 to you. Perhaps it'll be harder than you think; perhaps it'll be easier.
 But the nice thing is, the rest of your application just doesn't care.
 
-我们保留了仓库的测试，但具体要写哪些 SQL 语句就交给你来决定了。也许这会比你想的更难，也许会更简单。
+我们保留了仓储的测试，但具体要写哪些 SQL 语句就交给你来决定了。也许这会比你想的更难，也许会更简单。
 但很棒的一点是，你的应用程序的其他部分并不关心这些。
 
 ******************************************************************************
 
 
 === Building a Fake Repository for Tests Is Now Trivial!
-为测试构建一个假的仓库现在变得非常简单！
+为测试构建一个假的仓储现在变得非常简单！
 
 ((("Repository pattern", "building fake repository for tests")))
 ((("set, fake repository as wrapper around")))
 Here's one of the biggest benefits of the Repository pattern:
 
-以下是仓库模式的最大好处之一：
+以下是仓储模式的最大好处之一：
 
 
 [[fake_repository]]
@@ -1047,7 +1047,7 @@ Because it's a simple wrapper around a `set`, all the methods are one-liners.
 Using a fake repo in tests is really easy, and we have a simple
 abstraction that's easy to use and reason about:
 
-在测试中使用一个假的仓库非常简单，而且我们有一个易于使用且便于理解的简单抽象：
+在测试中使用一个假的仓储非常简单，而且我们有一个易于使用且便于理解的简单抽象：
 
 [[fake_repository_example]]
 .Example usage of fake repository (test_api.py)（假仓储的示例用法）
@@ -1061,7 +1061,7 @@ fake_repo = FakeRepository([batch1, batch2, batch3])
 
 You'll see this fake in action in the next chapter.
 
-你将在下一章中看到这个假的仓库的实际应用。
+你将在下一章中看到这个假的仓储的实际应用。
 
 
 TIP: Building fakes for your abstractions is an excellent way to get design
@@ -1132,7 +1132,7 @@ With that in mind, <<chapter_02_repository_tradeoffs>> shows
 some of the pros and cons of the Repository pattern and our persistence-ignorant
 model.
 
-考虑到这一点，<<chapter_02_repository_tradeoffs>> 展示了仓库模式及我们的持久化无关模型的一些优点和缺点。
+考虑到这一点，<<chapter_02_repository_tradeoffs>> 展示了仓储模式及我们的持久化无关模型的一些优点和缺点。
 
 ////
 [SG] is it worth mentioning that the repository is specifically intended for add and get
@@ -1152,7 +1152,7 @@ a|
 * It's easy to make a fake version of the repository for unit testing, or to
   swap out different storage solutions, because we've fully decoupled the model
   from infrastructure concerns.
-为单元测试制作一个仓库的假版本非常容易，或者更换不同的存储解决方案也很方便，因为我们已经完全将模型与基础设施的关切解耦了。
+为单元测试制作一个仓储的假版本非常容易，或者更换不同的存储解决方案也很方便，因为我们已经完全将模型与基础设施的关切解耦了。
 
 * Writing the domain model before thinking about persistence helps us focus on
   the business problem at hand. If we ever want to radically change our approach,
@@ -1184,7 +1184,7 @@ Postgres fields) you usually lose the portability.
 * Any extra layer of indirection always increases maintenance costs and
   adds a "WTF factor" for Python programmers who've never seen the Repository pattern
   before.
-任何额外的间接层都会增加维护成本，并对那些从未见过仓库模式的 _Python_ 程序员增加一种“WTF 因素”（困惑感）。
+任何额外的间接层都会增加维护成本，并对那些从未见过仓储模式的 _Python_ 程序员增加一种“WTF 因素”（困惑感）。
 |===
 
 <<domain_model_tradeoffs_diagram>> shows the basic thesis: yes, for simple
@@ -1197,7 +1197,7 @@ https://oreil.ly/fQXkP["Global Complexity, Local Simplicity"] by Rob Vens.]
 
 TIP: If your app is just a simple CRUD (create-read-update-delete) wrapper
     around a database, then you don't need a domain model or a repository.
-如果你的应用程序只是一个围绕数据库的简单 CRUD（创建-读取-更新-删除）封装，那么你不需要领域模型或仓库。
+如果你的应用程序只是一个围绕数据库的简单 CRUD（创建-读取-更新-删除）封装，那么你不需要领域模型或仓储。
 
 ((("domain model", "trade-offs as a diagram")))
 ((("Vens, Rob")))

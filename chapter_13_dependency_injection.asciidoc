@@ -89,10 +89,10 @@ For our database dependency, we've built a careful framework of explicit
 dependencies and easy options for overriding them in tests. Our main handler
 functions declare an explicit dependency on the UoW:
 
-对于我们的数据库依赖，我们构建了一个精心设计的框架，提供了显式依赖以及在测试中轻松覆盖它们的选项。我们的主要处理函数明确声明了对工作单元的依赖：
+对于我们的数据库依赖，我们构建了一个精心设计的框架，提供了显式依赖以及在测试中轻松覆盖它们的选项。我们的主要处理器函数明确声明了对工作单元的依赖：
 
 [[existing_handler]]
-.Our handlers have an explicit dependency on the UoW (src/allocation/service_layer/handlers.py)（我们的处理程序显式依赖于 UoW）
+.Our handlers have an explicit dependency on the UoW (src/allocation/service_layer/handlers.py)（我们的处理器显式依赖于 UoW）
 ====
 [source,python]
 [role="existing"]

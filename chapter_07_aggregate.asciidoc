@@ -760,7 +760,7 @@ to help manage some technical constraints around consistency and performance.
 There isn't _one_ correct aggregate, and we should feel comfortable changing our
 minds if we find our boundaries are causing performance woes.
 
-如果其他方法都失败了，我们可以尝试寻找一个不同的聚合方式。也许我们可以按照区域或仓储来划分批次，或者围绕发货的概念重新设计我们的数据访问策略。
+如果其他方法都失败了，我们可以尝试寻找一个不同的聚合方式。也许我们可以按照区域或仓库来划分批次，或者围绕发货的概念重新设计我们的数据访问策略。
 聚合模式的目的是帮助应对一致性和性能相关的一些技术约束。并不存在 _唯一_ 正确的聚合方式，如果我们发现定义的边界导致性能问题，
 我们应该随时调整思路，不拘泥于现有方案。
 
@@ -1362,8 +1362,8 @@ API handlers, so that we can plug them into the outside of our application.
 This helps us to keep our codebase well organized and stops us from building a
 big ball of mud.
 
-我们已经将系统的基础设施部分（如数据库和 API 处理程序）解耦，使其能够作为外部组件连接到我们的应用程序。这有助于保持代码库的良好组织，
-防止我们构建出一团混乱的代码结构。
+我们已经将系统的基础设施部分（如数据库和 API 处理器）解耦，使其能够作为外部组件连接到我们的应用程序。这有助于保持代码库的良好组织，
+防止我们构建出一个大泥球。
 
 ((("adapters", "ports-and-adapters inspired patterns")))
 ((("ports", "ports-and-adapters inspired patterns")))
@@ -1373,7 +1373,7 @@ made it possible to do TDD in both high gear and low gear and to maintain a
 healthy test pyramid. We can test our system edge to edge, and the need for
 integration and end-to-end tests is kept to a minimum.
 
-通过应用依赖反转原则，并使用类似于端口和适配器（Ports-and-Adapters）模式的设计，如仓储（Repository）和工作单元（Unit of Work），
+通过应用依赖倒置原则，并使用类似于端口和适配器（Ports-and-Adapters）模式的设计，如仓储（Repository）和工作单元（Unit of Work），
 我们实现了在高效模式和低效模式下进行测试驱动开发（TDD）的可能性，并维护了一个健康的测试金字塔。我们可以从头到尾测试我们的系统，
 同时将对集成测试和端到端测试的需求降至最低。
 

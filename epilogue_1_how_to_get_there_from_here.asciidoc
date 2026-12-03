@@ -223,7 +223,7 @@ code for orchestrating work; and some of it was in the domain model. Model
 objects would make database calls or copy files on disk, and the test coverage
 was abysmal.
 
-有些操作的代码位于当用户点击按钮或提交表单时运行的 Web 处理程序中；有些则在负责协调工作的管理器对象中；还有一些则在领域模型中。模型对象会进行数据库调用或操作磁盘上的文件，而测试覆盖率非常糟糕。
+有些操作的代码位于当用户点击按钮或提交表单时运行的 Web 处理器中；有些则在负责协调工作的管理器对象中；还有一些则在领域模型中。模型对象会进行数据库调用或操作磁盘上的文件，而测试覆盖率非常糟糕。
 
 To fix the problem, we first introduced a service layer so that all of the code
 for creating a document or workspace was in one place and could be understood.
@@ -764,7 +764,7 @@ If you're thinking about carving a new system out of a big ball of mud, you're
 probably suffering problems with reliability, performance, maintainability, or
 all three simultaneously.((("stakeholders, convincing to try something new", id="ix_stkhld"))) Deep, intractable problems call for drastic measures!
 
-如果你正在考虑从一个混乱的大系统中拆分出一个新系统，那么你可能正在遭受可靠性、性能、可维护性，或者三者同时存在的问题。
+如果你正在考虑从一个大泥球中拆分出一个新系统，那么你可能正在遭受可靠性、性能、可维护性，或者三者同时存在的问题。
 深层次的、难以解决的问题需要采取激进的措施！
 
 We recommend _domain modeling_ as a first step. In many overgrown systems, the
@@ -832,7 +832,7 @@ guides to visual modeling of systems with events.
 The goal is to be able to talk about the system by using the same ubiquitous
 language, so that you can agree on where the complexity lies.
 
-目标是能够使用统一的通用语言来讨论系统，从而达成一致，明确复杂性所在。
+目标是能够使用同一套通用语言来讨论系统，从而达成一致，明确复杂性所在。
 
 We've found a lot of value in treating domain problems as TDD kata. For example,
 the first code we wrote for the availability service was the batch and order
