@@ -1,24 +1,31 @@
 # AGENTS.md
 
-本仓库是 *Architecture Patterns with Python*（cosmicpython）的中英双语翻译版。翻译在 `zh` 分支进行；`master` 跟踪上游英文原书。
+本仓库是 *Architecture Patterns with Python*（cosmicpython）的中英双语翻译版，翻译在 `zh` 分支进行。
 
 ## 双语排版规则（编辑 `*.asciidoc` 时必须遵守）
 
 - 保留英文原段落不动，中文译文作为独立段落紧跟其后，中间空一行。不要删除或改写英文原文。
 - 标题：`== English Title` 的下一行直接写中文标题（普通文本行，不加 `=`）。
 - 块标题（代码清单、图片、表格）：`.English caption（中文译文）`，使用全角括号。
-- 行内提示（`NOTE:` / `TIP:` 等）：中文接在英文段落末尾的下一行，不空行。
+- 行内提示（`NOTE:` / `TIP:` 等）和列表项：中文接在英文的下一行，不空行。
 - 不翻译、不改动：`[source,...]` 代码块内容（包括代码注释）、`((( )))` 索引条目、`[[anchor]]`、`<<xref>>` 目标、`[role=...]` 等属性行、链接 URL。
-- 中文里引用代码标识符照原样保留反引号，例如 `` `Repository` ``。
 
 ## 术语
 
-- 术语译法以 `.agents/skills/term-check/glossary.tsv` 为准（例如 Repository → 仓储，但指 git 代码仓库时用“仓库”）。术语表里没有的词，先 `grep` 现有 `*.asciidoc` 沿用已有译法。
-- 统一译名、维护术语表用 `term-check` skill；同步上游、找漏译用 `sync-upstream` skill。
+术语译法以 `.agents/skills/term-check/glossary.tsv` 为准；表里没有的词，先 `grep` 现有 `*.asciidoc` 沿用已有译法。改首选译法是全书级改动，先问用户。
 
-## 工作流
+## Git
 
-- 同步上游英文：从 `upstream` remote（原书仓库 `cosmicpython/book`）合并 `upstream/master` 到 `zh`，不要用 fork 里可能落后的 `origin/master`。完整流程见 `sync-upstream` skill。
-- Commit message 风格：`update <file>.asciidoc [<file2>.asciidoc ...]`。
-- `Readme.md` 的章节表用“（已翻译）”标记翻译状态。
-- 构建检查用 `make html`（需要 asciidoctor，本机默认未安装）。`make test` / `tests.py` 依赖 `code` git 子模块的各章节分支，与翻译工作无关，不要跑。
+- `upstream` 是原书 `cosmicpython/book`，英文更新从这里拉；`origin` 是 fork `fushall/cosmicpython-book`，推送到这里。fork 的 `master` 只做原书镜像，同步用 `git push origin upstream/master:master`（只允许快进）。
+- 本机有多个 GitHub 账号。本仓库的 `.git/config` 已单独配好提交身份（fushall 的 noreply 邮箱）和推送用的 SSH key（`core.sshCommand`）。不要改全局 git 配置或 `~/.ssh/config`，不要用 `gh auth setup-git`；推送鉴权失败就停下来问用户。
+- 用户习惯一批改动合成一个提交，不必按文件拆分。
+
+## 构建
+
+`make html` 需要 asciidoctor（本机未安装）。`make test` / `tests.py` 依赖 `code` 子模块的各章节分支，与翻译无关，不要跑。
+
+## 维护这些说明
+
+- 本文件只放每次都要遵守的规则；只在某个流程里用到的经验写进对应 skill（`.agents/skills/`，`.claude/skills` 是指向它的软链接）。
+- 同一条经验只写一处。做任务时发现说明过时、错误或多余，顺手改掉或删掉。
+- 不记会变的东西（统计数字、行号、一次性结果）；能用脚本检查的就改脚本，不写成说明。

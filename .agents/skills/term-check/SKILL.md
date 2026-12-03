@@ -5,28 +5,33 @@ description: 检查并统一全书的术语译法（如 Repository→仓储、Ha
 
 # 术语检查与统一
 
-术语表：`.agents/skills/term-check/glossary.tsv`，Tab 分隔两列：英文、中文首选译法。
+术语表 `.agents/skills/term-check/glossary.tsv`：Tab 分隔两列，英文、中文首选译法。
 
-## 查询
+## 检查
 
-- 全书汇总：`python3 .agents/skills/term-check/scripts/check_terms.py`。`[!!]` 表示有译文没用首选译法。
-- 某个术语的可疑位置：`python3 .agents/skills/term-check/scripts/check_terms.py --term <英文或中文>`
-- 脚本把每段英文和紧跟的中文译文配对。英文出现了术语，中文里既没有首选译法、也没保留英文原词，就报出来。代码块和行内代码会跳过。
+- 全书：`python3 .agents/skills/term-check/scripts/check_terms.py`，`[!!]` 表示有可疑位置。
+- 单个术语：`--term <英文或中文>`；单个文件：`--file <name>.asciidoc`（可重复）。都会列出详情。
+- 原理：英文段落和紧跟的中文译文配对，英文出现术语、中文里没有首选译法也没保留英文原词就报。括号里的英文注释不算保留原词，“仓库（repository）”照样会报。
 
 ## 判断与修改
 
-报出来的只是候选，逐处读上下文再决定。以下情况不用改：
-- 指 git / 代码仓库的 repository，用“仓库”。
-- 术语只是更长短语的一部分，且有更贴切的固定译法：three-layered architecture → 三层架构；core domain model → 核心领域模型。
-- 意译得更通顺、术语不是这句话的重点时（例如原文随口提到某个概念），可以保留，但涉及书中正式介绍的模式名时要用首选译法。
+报出来的是候选，逐处看上下文。以下情况不用改：
+- repository 指 git / 代码仓库，或 warehouse（库存仓库），都译“仓库”。
+- 术语是更长固定短语的一部分：three-layered architecture → 三层架构；core domain model → 核心领域模型。
+- 拆开加注的写法，如“端口（Ports）和适配器（Adapters）”。
 
-修改要求：
-1. 只改中文译文，不碰英文原文、代码块、`((( )))` 索引条目和锚点，遵守 `AGENTS.md` 的双语排版规则。
-2. 换词后整句要读得通，量词、搭配跟着调整，不要机械替换。
-3. 改完再跑一次 `--term`，确认只剩合理的例外。
-4. 提交前先让用户确认，message 用 `update <file>.asciidoc ...`。
+修改时：
+- 只改中文译文，遵守 `AGENTS.md` 的双语排版规则。换词后整句要通顺，量词、搭配跟着调。
+- 脚本每段只报一次。同一段里其他同类说法一起改，再 `grep` 一下旧译法，把同章里脚本没报的也改掉。
+- 改完再跑一次，确认只剩上面这些例外。
+
+## 批量修改
+
+命中多、跨好几章时，可以并行派子代理（Sonnet 就够）：
+- 按命中数分组，不必一章一个；只有例外或零命中的章不用派。
+- 每个子代理只改分给它的文件，不做任何 git 操作，开始前先读 `AGENTS.md` 和本 skill。
+- 收回后逐个检查：`git diff -U0 <file> | grep '^[-+][^-+]' | grep -v '[一-龥]'` 应该为空（只改了中文行）。最后全书再跑一次脚本。
 
 ## 增改术语
 
-- 新术语：先 grep 全书看现有哪种译法最多，默认用最多的那个，加一行到 glossary.tsv。
-- 改首选译法属于全书级改动，先问用户。
+新术语先 `grep` 全书，默认用现有最多的译法，加一行到 glossary.tsv。只收书里实际出现的术语。

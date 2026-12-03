@@ -1,6 +1,6 @@
 [[chapter_12_cqrs]]
 == Command-Query Responsibility Segregation (CQRS)
-命令-查询职责分离（CQRS）
+命令查询责任分离（CQRS）
 
 ((("command-query responsibility segregation (CQRS)", id="ix_CQRS")))
 ((("CQRS", see="command-query responsibility segregation")))
@@ -1053,7 +1053,7 @@ The helpers in our Redis module are one-liners:
 
 
 [[redis_readmodel_client]]
-.Redis read model read and update (src/allocation/adapters/redis_eventpublisher.py)
+.Redis read model read and update (src/allocation/adapters/redis_eventpublisher.py)（Redis 读模型的读取与更新）
 ====
 [source,python]
 [role="non-head"]

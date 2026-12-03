@@ -3,7 +3,7 @@
 
 做法：把每段英文和紧跟其后的中文译文配成一对（标题、块标题、列表项等
 英中写在同一段里的，就把这一段当成一对）。英文里出现了术语，而对应中文里
-既没有首选译法、也没有保留英文原词，就报告出来。结果是候选，要看上下文判断。
+既没有首选译法、也没有保留英文原词（括号里的英文注释不算），就报告出来。结果是候选，要看上下文判断。
 
 用法：
   check_terms.py                 # 汇总：每个术语出现几对、其中几对没用首选译法
@@ -25,6 +25,7 @@ META_LINE = re.compile(
     r"^(\[\[.*\]\]|\[.*\]|\(\(\(.*\)\)\)|image::.*|include::.*|:[\w!-]+:.*|"
     r"ifdef::.*|ifndef::.*|endif::.*|//.*)\s*$"
 )
+GLOSS = re.compile(r"（[^（）]*）|\([^()]*\)")
 STRIP = [re.compile(p) for p in (r"\(\(\(.*?\)\)\)", r"<<[^>]*>>", r"`[^`]*`", r"https?://\S+")]
 
 
@@ -39,7 +40,8 @@ def term_regex(en):
     last = words[-1]
     last = last[:-1] + "(?:y|ies)" if last.endswith("y") else re.escape(last) + "(?:s|es)?"
     body = r"[\s-]*".join([re.escape(w) for w in words[:-1]] + [last])
-    return re.compile(rf"\b{body}\b", re.I)
+    # 不用 \b：asciidoc 斜体 _term_ 的下划线算单词字符，会漏掉斜体术语
+    return re.compile(rf"(?<![A-Za-z]){body}(?![A-Za-z])", re.I)
 
 
 def clean(lines):
@@ -105,7 +107,8 @@ def main():
     all_pairs = [(f.name, n, en, zh) for f in files for n, en, zh in pairs(f)]
     for t in terms:
         hits = [p for p in all_pairs if t["re"].search(p[2])]
-        bad = [p for p in hits if t["zh"] not in p[3] and not t["re"].search(p[3])]
+        # 中文里保留英文原词（如 CQRS）算对；但括号里的英文注释不算，“仓库（repository）”仍要报
+        bad = [p for p in hits if t["zh"] not in p[3] and not t["re"].search(GLOSS.sub("", p[3]))]
         flag = "!!" if bad else "ok"
         print(f"[{flag}] {t['en']} → {t['zh']}：出现 {len(hits)} 处，未用首选译法 {len(bad)} 处")
         if args.details:

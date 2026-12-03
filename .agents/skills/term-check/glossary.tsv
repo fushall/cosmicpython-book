@@ -27,14 +27,8 @@ Message Broker	消息代理
 End-to-End Test	端到端测试
 Core Domain	核心域
 Subdomain	子域
-Generic Subdomain	通用子域
 Domain Event	领域事件
 Layered Architecture	分层架构
 Big Ball of Mud	大泥球
 Factory	工厂
 Context Diagram	上下文图
-Context Map	上下文映射
-Anticorruption Layer	防腐层
-Shared Kernel	共享内核
-Open Host Service	开放主机服务
-Published Language	发布语言

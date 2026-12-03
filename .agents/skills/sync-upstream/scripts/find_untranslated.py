@@ -110,7 +110,8 @@ def main():
     ap.add_argument("files", nargs="*")
     ap.add_argument("--since", help="只看相对该 git revision 改动过的段落")
     args = ap.parse_args()
-    files = [Path(f) for f in args.files] or sorted(ROOT.glob("*.asciidoc"))
+    # book.asciidoc 只是 include 全书的入口，书名保持英文
+    files = [Path(f) for f in args.files] or sorted(f for f in ROOT.glob("*.asciidoc") if f.name != "book.asciidoc")
     total = 0
     for f in files:
         f = f if f.is_absolute() else ROOT / f
