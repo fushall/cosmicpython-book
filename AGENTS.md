@@ -16,13 +16,16 @@
 
 ## Git
 
-- `upstream` 是原书 `cosmicpython/book`，英文更新从这里拉；`origin` 是 fork `fushall/cosmicpython-book`，推送到这里。fork 的 `master` 只做原书镜像，同步用 `git push origin upstream/master:master`（只允许快进）。
+- `upstream` 是原书 `cosmicpython/book`，英文更新从这里拉；`origin` 是 fork `fushall/cosmicpython-book`，推送到这里。fork 的 `master` 只做原书镜像，不提交改动。
 - 本机有多个 GitHub 账号。本仓库的 `.git/config` 已单独配好提交身份（fushall 的 noreply 邮箱）和推送用的 SSH key（`core.sshCommand`）。不要改全局 git 配置或 `~/.ssh/config`，不要用 `gh auth setup-git`；推送鉴权失败就停下来问用户。
-- 用户习惯一批改动合成一个提交，不必按文件拆分。
+- `gh` 未登录（推送只靠 SSH）。查 GitHub 上的 PR / issue 用公开 API（`curl https://api.github.com/repos/...`）。
+- 用户习惯一批改动合成一个提交，不必按文件拆分；推送前先问。
+- 发现原书本身的问题（构建报错、笔误等）：先查上游有没有现成的 PR / issue。有就在 `zh` 上做一模一样的改动，以后合并不冲突；不要改英文原文的措辞。
 
-## 构建
+## 构建与部署
 
-`make html` 需要 asciidoctor（本机未安装）。`make test` / `tests.py` 依赖 `code` 子模块的各章节分支，与翻译无关，不要跑。
+- 网站构建、预览、部署见 `deploy-site` skill。改了表格、块、标题等结构后，构建一次确认无报错。
+- `make html` / `make test` 是原书的流程（`make test` 依赖 `code` 子模块各章节分支），与翻译无关，不要跑。
 
 ## 维护这些说明
 

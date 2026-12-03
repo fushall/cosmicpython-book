@@ -13,5 +13,5 @@ description: 把原书（upstream remote，cosmicpython/book）的英文更新�
    - 脚本看不出“英文改了、中文没跟上”。对 `git diff $BASE -- '*.asciidoc'` 里改动的英文逐处对照中文；名单、列表类改动（比如致谢里加了人名）中文也要同步。
    - 代码块里的改动不用翻译，但要看看前后正文有没有提到被改掉的代码。
 5. 按 `AGENTS.md` 的规则补译，术语用 `term-check` 的脚本确认。上游新增章节时，在 `Readme.md` 章节表加一行，译完标“（已翻译）”。
-6. 再跑一次第 4 步，然后汇报。
+6. 再跑一次第 4 步，用 `deploy-site` 的构建步骤确认无报错，然后汇报。网站是否更新由用户决定。
 7. 用户要求时同步 fork 的 master：`git push origin upstream/master:master`。只允许快进，被拒就报告，不要强推。

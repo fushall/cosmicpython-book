@@ -1,5 +1,8 @@
 # Book repo
 
+Read the Chinese-English bilingual edition online: https://cosmicpython-zh.fushall.workers.dev  
+在线阅读中英双语版：https://cosmicpython-zh.fushall.workers.dev
+
 | Book | Code |
 | ---- | ---- |
 | [![Book Build Status](https://travis-ci.org/cosmicpython/book.svg?branch=master)](https://travis-ci.org/cosmicpython/book) | [![Code build status](https://travis-ci.org/cosmicpython/code.svg?branch=master)](https://travis-ci.org/cosmicpython/code) |

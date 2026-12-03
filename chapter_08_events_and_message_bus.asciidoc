@@ -986,7 +986,6 @@ a|
   ((("events and the message bus", startref="ix_evntMB")))
 你还可能会面临事件处理器之间出现循环依赖和无限循环的风险。
 
-a|
 |===
 
 ((("aggregates", "changing multiple aggregates in a request")))
